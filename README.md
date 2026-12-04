@@ -19,7 +19,7 @@ atualização pelo GitHub, e agora importação de vozes e de dicionários. Os t
 
 ## Baixar
 
-Na página de **Releases**: o APK (`Phonon-MHS-1.0.apk`, cerca de 100 MB, só arm64) e o **manual** em texto
+Na página de **Releases**: o APK (`Phonon-MHS-1.1.apk`, cerca de 100 MB, só arm64) e o **manual** em texto
 (`Manual do Phonon MHS.txt`).
 
 **Atualizações pelo próprio app.** Na tela do app, em **Atualizações**, o botão **Verificar atualizações** procura a

@@ -7,6 +7,13 @@ ou com baixa visão que usam o TalkBack.
 
 # Atualizações
 
+## v1.1
+
+Correção: uma voz importada podia ficar **sem som** logo depois de importada (o
+motor só lê a pasta de vozes quando carrega). Agora o app recarrega o motor depois
+de importar, remover ou trocar uma voz, e se corrige sozinho se não achar a voz.
+Os acentos no nome da voz também passaram a funcionar sempre.
+
 ## v1.0
 
 Primeira versão do Phonon MHS. É o sucessor do Michel Henrique TTS e do Vozes
