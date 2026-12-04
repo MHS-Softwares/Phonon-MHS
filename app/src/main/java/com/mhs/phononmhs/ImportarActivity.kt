@@ -198,7 +198,7 @@ class ImportarActivity : Activity() {
             return
         }
         val engine = PhononEngine.get(this)
-        if (substituiu) engine.vozAlterada(nome)
+        engine.vozAlterada(nome)   // o motor so ve a voz nova depois de recarregar
         val usar = {
             val prefs = Prefs(this)
             prefs.voz = nome

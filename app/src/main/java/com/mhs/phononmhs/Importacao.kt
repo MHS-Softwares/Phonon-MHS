@@ -65,7 +65,8 @@ object ValidadorVoz {
 
     fun limparNome(n: String): String {
         val sb = StringBuilder()
-        for (c in n) sb.append(if (c.isLetterOrDigit() || c == '-' || c == '_') c else ' ')
+        // acentos como letra + sinal (o WhatsApp e alguns gerenciadores mandam assim) viram a letra acentuada de uma vez
+        for (c in java.text.Normalizer.normalize(n, java.text.Normalizer.Form.NFC)) sb.append(if (c.isLetterOrDigit() || c == '-' || c == '_') c else ' ')
         return sb.toString().replace(Regex(" +"), " ").trim().take(30).trim()
     }
 }

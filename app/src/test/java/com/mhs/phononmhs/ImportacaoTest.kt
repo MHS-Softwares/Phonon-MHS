@@ -107,6 +107,8 @@ class ImportacaoTest {
         assertEquals("Joao", ValidadorVoz.nomeDoArquivo("/storage/emulated/0/Download/Joao.safetensors"))
         assertEquals("voz 1", ValidadorVoz.nomeDoArquivo("voz (1).safetensors"))
         assertEquals("Josué-2_b", ValidadorVoz.nomeDoArquivo("Josué-2_b.safetensors"))
+        // "Vitória" escrito com o acento separado da letra (NFD) tem de dar o mesmo nome que o escrito inteiro (NFC)
+        assertEquals("Rafaela Vitória", ValidadorVoz.nomeDoArquivo("Rafaela Vitória.safetensors"))
         assertEquals("Voz importada", ValidadorVoz.nomeDoArquivo(null))
         assertEquals("Voz importada", ValidadorVoz.nomeDoArquivo("...safetensors"))
         assertEquals(30, ValidadorVoz.nomeDoArquivo("a".repeat(80) + ".safetensors").length)

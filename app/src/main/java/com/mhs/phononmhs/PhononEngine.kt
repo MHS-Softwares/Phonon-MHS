@@ -168,7 +168,17 @@ class PhononEngine private constructor(private val app: Context) {
         caches.keys.filter { it.equals(voz, ignoreCase = true) }.forEach { caches.remove(it) }
         indicePre.keys.filter { it.equals(voz, ignoreCase = true) }.forEach { indicePre.remove(it) }
         runCatching { pasta.deleteRecursively() }
-        executor.execute { if (vozAtiva.atual.equals(voz, ignoreCase = true)) vozAtiva.definirDesconhecida() }
+        // O motor le a pasta de vozes SO quando carrega (ptts_new): uma voz copiada depois dela nao existe para ele
+        // ("no voice named"), e uma voz trocada continuaria a antiga. Por isso o motor e recarregado agora.
+        executor.execute {
+            liberar()
+            try {
+                garantir()
+            } catch (t: Throwable) {
+                ultimoErro = t.message ?: t.javaClass.simpleName
+                Log.w(TAG, "Recarregar o motor depois de mudar uma voz", t)
+            }
+        }
     }
 
     /** Comeca a gerar as frases comuns, uma a cada poucos segundos, so quando ninguem esta usando a voz. */
@@ -312,6 +322,17 @@ class PhononEngine private constructor(private val app: Context) {
 
     /** Poe a voz pedida no motor, se ainda nao for a que esta nele (leva cerca de 1 ms). */
     private fun aplicarVoz(voz: String) {
+        if (tentarAplicarVoz(voz)) return
+        if (voz !in Vozes.EMBUTIDAS) {
+            // Uma voz importada depois que o motor carregou: ele so le a pasta de vozes ao carregar. Recarrega e tenta de novo.
+            liberar()
+            garantir()
+            if (tentarAplicarVoz(voz)) return
+        }
+        throw IllegalStateException(ultimoErro ?: "A voz $voz nao foi aceita")
+    }
+
+    private fun tentarAplicarVoz(voz: String): Boolean {
         val l = lib!!
         val h = handle!!
         val ok = vozAtiva.trocarSePreciso(voz) { nome ->
@@ -319,8 +340,8 @@ class PhononEngine private constructor(private val app: Context) {
             if (!aceita) ultimoErro = "A voz $nome nao foi aceita: " + (l.ptts_last_error(h) ?: "")
             aceita
         }
-        if (!ok) throw IllegalStateException(ultimoErro ?: "A voz $voz nao foi aceita")
-        Log.i(TAG, "Voz em uso: $voz")
+        if (ok) Log.i(TAG, "Voz em uso: $voz")
+        return ok
     }
 
     /**
